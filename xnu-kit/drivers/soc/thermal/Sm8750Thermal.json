@@ -23,6 +23,13 @@
       "IOProviderClass": "IOPlatformExpertDevice",
       "IOProbeScore": 100,
       "IOMatchCategory": "Sm8750Thermal"
+    },
+    "BaldurAppleSMC": {
+      "CFBundleIdentifier": "org.baldur.driver.Sm8750Thermal",
+      "IOClass": "AppleSMC",
+      "IOProviderClass": "IOPlatformExpertDevice",
+      "IOProbeScore": 100,
+      "IOMatchCategory": "BaldurAppleSMC"
     }
   },
   "vtable": {

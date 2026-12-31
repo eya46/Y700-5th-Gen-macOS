@@ -700,6 +700,14 @@ c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-
 '''
 
 [[test]]
+name = "smc-temp-bridge"
+paths = ["drivers/soc/thermal/SmcTempProtocol.h", "drivers/soc/thermal/tests/smc_temp.cpp"]
+run = '''
+c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Idrivers/soc/thermal drivers/soc/thermal/tests/smc_temp.cpp -o "$OUT/t"
+"$OUT/t"
+'''
+
+[[test]]
 name = "thermal-envelope-governor"
 paths = ["drivers/soc/thermal/"]
 run = '''

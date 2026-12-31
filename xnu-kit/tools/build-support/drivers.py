@@ -402,7 +402,9 @@ def thermal_driver():
     thermal = DRIVERS / 'soc/thermal'
     stage_common_headers()
     run(sys.executable, thermal / 'board-header.py', PROJECT / 'boards/baldur/board.toml', INCLUDE / 'BaldurThermalConnectors.h')
-    compile_driver('Sm8750Thermal', [thermal / 'Sm8750Thermal.cpp'], [INCLUDE, DRIVERS / 'common/hid'],
+    compile_driver('Sm8750Thermal',
+                   [thermal / 'Sm8750Thermal.cpp', thermal / 'BaldurSmcBridge.cpp'],
+                   [INCLUDE, DRIVERS / 'common/hid', thermal],
                    ['U:TARGET_OS_OSX', 'TARGET_OS_OSX=1'], descriptor=thermal / 'Sm8750Thermal.json')
 
 
